@@ -40,3 +40,6 @@ build/
 src/main/resources/application.properties
 generate-cert.ps1
 public-key.crt
+
+# Claude Code personal settings
+.claude/settings.local.json
