@@ -45,9 +45,11 @@
         <java.version>21</java.version>
         <maven.compiler.release>${java.version}</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <spring-boot.version>3.4.5</spring-boot.version>
-        <grpc.version>1.86.0</grpc.version>
-        <protoc.version>3.25.5</protoc.version>
+        <spring-boot.version>4.2.0</spring-boot.version>
+        <!-- Code generators only. Spring Boot manages the gRPC and protobuf runtimes, so keep these equal to
+             its grpc-java.version and protobuf-java.version when you change spring-boot.version. -->
+        <grpc.version>1.84.1</grpc.version>
+        <protoc.version>4.36.2</protoc.version>
         <avro.version>1.12.2</avro.version>
         <jjwt.version>0.13.0</jjwt.version>
     </properties>
@@ -58,13 +60,6 @@
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-dependencies</artifactId>
                 <version>${spring-boot.version}</version>
-                <type>pom</type>
-                <scope>import</scope>
-            </dependency>
-            <dependency>
-                <groupId>io.grpc</groupId>
-                <artifactId>grpc-bom</artifactId>
-                <version>${grpc.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
@@ -82,7 +77,7 @@
             <artifactId>spring-web</artifactId>
         </dependency>
         <dependency>
-            <groupId>com.fasterxml.jackson.core</groupId>
+            <groupId>tools.jackson.core</groupId>
             <artifactId>jackson-databind</artifactId>
         </dependency>
 
@@ -133,7 +128,7 @@
         <!-- Health indicator is registered only when the app already uses Actuator. -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-actuator-autoconfigure</artifactId>
+            <artifactId>spring-boot-health</artifactId>
             <optional>true</optional>
         </dependency>
         <dependency>

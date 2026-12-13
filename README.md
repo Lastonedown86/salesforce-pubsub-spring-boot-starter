@@ -15,7 +15,7 @@ without writing any gRPC, OAuth or Avro code.
   event Salesforce rejects.
 - Caches schemas, adds an Actuator health indicator, and lets you replace any bean with your own.
 
-Requires Java 21. Built and tested with Spring Boot 3.4.5.
+Requires Java 21 and Spring Boot 4.2 or later. Built and tested with Spring Boot 4.2.0.
 
 ## Modules
 

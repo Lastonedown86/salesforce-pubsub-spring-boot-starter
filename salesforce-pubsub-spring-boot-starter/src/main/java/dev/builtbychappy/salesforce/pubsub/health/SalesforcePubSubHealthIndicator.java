@@ -5,8 +5,8 @@ import dev.builtbychappy.salesforce.pubsub.client.PubSubClient;
 import dev.builtbychappy.salesforce.pubsub.subscribe.SubscriptionManager;
 import dev.builtbychappy.salesforce.pubsub.subscribe.SubscriptionState;
 import io.grpc.ConnectivityState;
-import org.springframework.boot.actuate.health.AbstractHealthIndicator;
-import org.springframework.boot.actuate.health.Health;
+import org.springframework.boot.health.contributor.AbstractHealthIndicator;
+import org.springframework.boot.health.contributor.Health;
 
 import java.util.Map;
 
@@ -34,7 +34,7 @@ public class SalesforcePubSubHealthIndicator extends AbstractHealthIndicator {
         boolean down = channel == ConnectivityState.SHUTDOWN
                 || auth.failing()
                 || topics.values().stream().anyMatch(s -> s == SubscriptionState.NOT_SUBSCRIBABLE);
-        builder.status(down ? org.springframework.boot.actuate.health.Status.DOWN : org.springframework.boot.actuate.health.Status.UP)
+        builder.status(down ? org.springframework.boot.health.contributor.Status.DOWN : org.springframework.boot.health.contributor.Status.UP)
                 .withDetail("channel", channel.name())
                 .withDetail("subscriptions", topics);
         if (auth.lastSuccess() != null) builder.withDetail("lastLogin", auth.lastSuccess().toString());
