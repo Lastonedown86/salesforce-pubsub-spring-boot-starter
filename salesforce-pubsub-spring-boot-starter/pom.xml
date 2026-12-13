@@ -11,7 +11,7 @@
     <name>Salesforce Pub/Sub API Spring Boot Starter</name>
     <description>Spring Boot starter for the Salesforce Pub/Sub API: JWT bearer login, Avro schema caching,
         publishing, and subscriptions that resume from the last replay ID.</description>
-    <url>https://github.com/Lastonedown86/salesforce-pub-sub-api-springboot</url>
+    <url>https://github.com/Lastonedown86/salesforce-pubsub-spring-boot-starter</url>
 
     <licenses>
         <license>
@@ -31,11 +31,15 @@
     </developers>
 
     <scm>
-        <connection>scm:git:https://github.com/Lastonedown86/salesforce-pub-sub-api-springboot.git</connection>
-        <developerConnection>scm:git:ssh://git@github.com/Lastonedown86/salesforce-pub-sub-api-springboot.git</developerConnection>
-        <url>https://github.com/Lastonedown86/salesforce-pub-sub-api-springboot</url>
+        <connection>scm:git:https://github.com/Lastonedown86/salesforce-pubsub-spring-boot-starter.git</connection>
+        <developerConnection>scm:git:ssh://git@github.com/Lastonedown86/salesforce-pubsub-spring-boot-starter.git</developerConnection>
+        <url>https://github.com/Lastonedown86/salesforce-pubsub-spring-boot-starter</url>
         <tag>HEAD</tag>
     </scm>
+    <issueManagement>
+        <system>GitHub Issues</system>
+        <url>https://github.com/Lastonedown86/salesforce-pubsub-spring-boot-starter/issues</url>
+    </issueManagement>
 
     <properties>
         <java.version>21</java.version>
