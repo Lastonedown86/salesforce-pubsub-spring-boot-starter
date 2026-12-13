@@ -1,5 +1,8 @@
 # Salesforce Pub/Sub API Spring Boot Starter
 
+[![CI](https://github.com/Lastonedown86/salesforce-pubsub-spring-boot-starter/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/Lastonedown86/salesforce-pubsub-spring-boot-starter/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/Lastonedown86/salesforce-pubsub-spring-boot-starter/actions/workflows/codeql.yml/badge.svg?branch=master)](https://github.com/Lastonedown86/salesforce-pubsub-spring-boot-starter/actions/workflows/codeql.yml)
+
 A Spring Boot starter for the [Salesforce Pub/Sub API](https://developer.salesforce.com/docs/platform/pub-sub-api/guide/intro.html).
 Add the dependency, set four properties, and you can publish platform events and subscribe to them
 without writing any gRPC, OAuth or Avro code.
@@ -7,6 +10,7 @@ without writing any gRPC, OAuth or Avro code.
 - Logs in with the OAuth 2.0 JWT bearer flow and reuses the session until it expires or is rejected.
 - Subscribes with flow control, hands each event to your handler as a decoded Avro record, and
   reconnects with backoff from the last replay ID it saw, so a dropped connection doesn't lose events.
+  That position is kept in memory only; see [Limitations](#limitations) for what happens on restart.
 - Publishes single events or batches, retries when the service is unavailable, and reports each
   event Salesforce rejects.
 - Caches schemas, adds an Actuator health indicator, and lets you replace any bean with your own.
@@ -158,8 +162,14 @@ define your own `SalesforceAuthenticator` to log in another way.
 
 ## Limitations
 
-- Replay positions are kept in memory. After a restart, subscriptions start from `initial-replay`.
-  Storing replay IDs between restarts is planned.
+- Replay positions are kept in memory. After a restart, subscriptions start from `initial-replay`
+  (default `LATEST`), so events published while the app was down are not delivered. Storing replay
+  IDs between restarts is planned; the design is in
+  [ADR 0001](docs/adr/0001-durable-replay-ids.md).
+- When a handler throws, the event is logged and skipped; it is not redelivered.
+- The Pub/Sub API has no consumer groups. Every running instance of your app receives every event,
+  so with several replicas each handler runs once per replica. Run one subscribing instance and set
+  `salesforce.pubsub.subscribe.enabled=false` on the others.
 - Only the JWT bearer flow is built in.
 - Managed event subscriptions aren't supported yet.
 
@@ -181,7 +191,18 @@ Set `demo.publish.topic` (and `demo.publish.created-by-id`) to publish one event
 ./mvnw verify
 ```
 
-The tests run against an in-process fake of the Pub/Sub API, so they need no Salesforce org.
+The tests run against an in-process fake of the Pub/Sub API, so they need no Salesforce org. The
+Maven wrapper checks the SHA-256 of the Maven distribution it downloads.
+
+## Contributing
+
+Changes go to `master` through pull requests. CI (`./mvnw -B verify`) and CodeQL run on every pull
+request and must pass before merging. Dependabot opens weekly pull requests for Maven dependencies
+and GitHub Actions.
+
+## Security
+
+Please report vulnerabilities privately, not in a public issue. See [SECURITY.md](SECURITY.md).
 
 ## Release to Maven Central
 
