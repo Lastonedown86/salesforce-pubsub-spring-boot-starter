@@ -13,7 +13,6 @@ import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
-import org.springframework.boot.autoconfigure.web.client.RestClientAutoConfiguration;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.web.client.RestClient;
@@ -21,7 +20,8 @@ import org.springframework.web.client.RestClient;
 import java.util.concurrent.TimeUnit;
 
 /** Wires the Pub/Sub client from {@code salesforce.pubsub.*}. Every bean can be replaced with your own. */
-@AutoConfiguration(after = RestClientAutoConfiguration.class)
+// By name: spring-boot-restclient is optional, and without it we use a plain RestClient.builder().
+@AutoConfiguration(afterName = "org.springframework.boot.restclient.autoconfigure.RestClientAutoConfiguration")
 @ConditionalOnProperty(prefix = "salesforce.pubsub", name = "enabled", havingValue = "true", matchIfMissing = true)
 @EnableConfigurationProperties(SalesforcePubSubProperties.class)
 public class SalesforcePubSubAutoConfiguration {

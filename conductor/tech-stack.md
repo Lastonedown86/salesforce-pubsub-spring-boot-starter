@@ -2,7 +2,7 @@
 
 ## Core Technologies
 *   **Java 21:** The primary programming language, leveraging modern features and long-term support.
-*   **Spring Boot 3.4.5:** The application framework providing dependency injection, configuration management, and production-ready features.
+*   **Spring Boot 4.2.0:** The application framework providing dependency injection, configuration management, and production-ready features.
 *   **Maven:** Dependency management and build automation.
 
 ## Communication & Data
